@@ -1,0 +1,16 @@
+const express= require('express')
+const router = express.Router()
+
+router.post("/foodData", (req,resp)=>{
+    try{
+        
+        resp.send([global.food_items,global.food_category])
+       // console.log(global.food_item)
+
+    }catch(error){
+        console.error(error.message)
+        resp.send("server error")
+    }
+})
+
+module.exports=router;
